@@ -63,3 +63,4 @@ cd e2e && npm install && npx playwright test --trace off   # needs backend (demo
 | [OVERNIGHT_DEVELOPMENT_REPORT.md](OVERNIGHT_DEVELOPMENT_REPORT.md) | Handover: what was built and verified, limitations, next steps |
 | [docs/deployment/DEPLOYMENT.md](docs/deployment/DEPLOYMENT.md) | Configuration reference and production checklist |
 "# Suma_ERP" 
+"# Suma-ERP" 
