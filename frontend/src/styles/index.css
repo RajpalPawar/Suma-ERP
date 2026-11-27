@@ -1,0 +1,123 @@
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/sora/500.css';
+@import '@fontsource/sora/600.css';
+@import '@fontsource/sora/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 33% 96%;      /* #F3F2FA lavender canvas */
+    --surface: 248 33% 96%;
+    --foreground: 248 39% 13%;      /* #17142E ink */
+    --card: 0 0% 100%;
+    --card-foreground: 248 39% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 248 39% 13%;
+    --primary: 247 85% 62%;         /* #5B4CF0 indigo */
+    --violet: 258 90% 66%;          /* #8B5CF6 */
+    --brand-from: 247 85% 62%;
+    --brand-to: 258 90% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 248 40% 94%;
+    --secondary-foreground: 248 39% 20%;
+    --muted: 248 30% 95%;
+    --muted-foreground: 245 14% 47%; /* #6B6889 */
+    --accent: 248 80% 96%;
+    --accent-foreground: 247 70% 48%;
+    --destructive: 349 84% 63%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 248 25% 90%;
+    --input: 248 25% 88%;
+    --ring: 247 85% 62%;
+    --ok: 162 82% 34%;              /* mint (text-safe) */
+    --warn: 37 91% 42%;             /* amber (text-safe) */
+    --breach: 349 75% 52%;          /* coral (white text on it passes AA) */
+    --idle: 258 70% 62%;            /* lilac */
+    --sky: 207 87% 50%;
+    /* Darker shades used only for text, so status words pass WCAG AA (4.5:1) on white, canvas and their own 15% tint. */
+    --ok-fg: 162 82% 22%;
+    --warn-fg: 34 92% 27%;
+    --breach-fg: 349 75% 40%;
+    --idle-fg: 258 65% 46%;
+    --sky-fg: 207 87% 34%;
+    color-scheme: light;
+  }
+  .dark {
+    --background: 245 30% 8%;       /* #0F0E1A */
+    --surface: 245 30% 8%;
+    --foreground: 248 40% 94%;
+    --card: 246 32% 14%;            /* #1A1830 */
+    --card-foreground: 248 40% 94%;
+    --popover: 246 32% 15%;
+    --popover-foreground: 248 40% 94%;
+    --primary: 248 95% 77%;
+    --violet: 262 92% 74%;
+    --brand-from: 246 80% 60%;
+    --brand-to: 262 78% 60%;
+    --primary-foreground: 245 30% 8%;
+    --secondary: 246 25% 20%;
+    --secondary-foreground: 248 40% 94%;
+    --muted: 246 25% 18%;
+    --muted-foreground: 246 15% 68%;
+    --accent: 248 35% 22%;
+    --accent-foreground: 248 95% 82%;
+    --destructive: 349 85% 66%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 246 22% 22%;
+    --input: 246 22% 28%;
+    --ring: 248 95% 72%;
+    --ok: 160 65% 52%;
+    --warn: 40 92% 60%;
+    --breach: 349 70% 50%;          /* fill: white text on it passes AA */
+    --idle: 258 85% 78%;
+    --sky: 205 90% 64%;
+    --ok-fg: var(--ok);
+    --warn-fg: var(--warn);
+    --breach-fg: 349 90% 74%;
+    --idle-fg: var(--idle);
+    --sky-fg: var(--sky);
+    color-scheme: dark;
+  }
+  * { @apply border-border; }
+  html { -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+  a, button, [role='button'], input, select, textarea, label { touch-action: manipulation; }
+  body {
+    @apply bg-background text-foreground font-sans text-[14px];
+    background-image:
+      radial-gradient(900px 520px at 85% -8%, hsl(var(--violet) / 0.10), transparent 60%),
+      radial-gradient(700px 480px at 10% 0%, hsl(var(--primary) / 0.07), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 { @apply font-display; letter-spacing: -0.02em; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+}
+
+@layer components {
+  /* Bento tile surface: white card, soft indigo-tinted depth, 1px inner highlight */
+  .glass {
+    @apply rounded-2xl bg-card shadow-glass;
+    box-shadow: inset 0 0 0 1px hsl(var(--border) / .7), 0 1px 2px rgba(23,20,46,.04), 0 10px 30px -16px rgba(64,48,180,.22);
+  }
+  .dark .glass { box-shadow: inset 0 0 0 1px hsl(var(--border)), 0 18px 40px -24px rgba(0,0,0,.6); }
+  .num { font-variant-numeric: tabular-nums; }
+  .display-num { @apply font-display font-semibold tracking-tight; font-variant-numeric: tabular-nums; }
+  .text-brand { @apply bg-brand bg-clip-text text-transparent; }
+  .dot-grid { background-image: radial-gradient(hsl(var(--foreground) / .07) 1px, transparent 1px); background-size: 14px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* Status text uses the darker -fg shades (fills keep the brighter tokens). Unlayered so it follows the utilities. */
+.text-ok { color: hsl(var(--ok-fg)); }
+.text-warn { color: hsl(var(--warn-fg)); }
+.text-breach { color: hsl(var(--breach-fg)); }
+.text-idle { color: hsl(var(--idle-fg)); }
+.text-sky { color: hsl(var(--sky-fg)); }
